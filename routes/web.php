@@ -9,6 +9,12 @@ Route::get('/', function () {
 });
 
 /**
+ * TESTING ROUTES
+ */
+Route::view('/example-page', 'example-page');
+Route::view('/example-auth', 'example-auth');
+
+/**
  * ADMIN ROUTES
  */
 Route::prefix('admin')->name('admin.')->group(function () {
