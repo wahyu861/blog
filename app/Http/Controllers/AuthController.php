@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
+use App\UserStatus;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
@@ -22,5 +25,11 @@ class AuthController extends Controller
         ];
 
         return view('back.pages.auth.forgot', $data);
+    }
+
+    public function loginHandler(Request $request)
+    {
+        $fieldType = filter_var($request->login_id, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        dd($fieldType);
     }
 }
